@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  @apply font-sans text-tinta antialiased;
+  background-color: #F6EBDA;
+  background-image:
+    radial-gradient(ellipse 140px 90px at 0% 58%, #A9D6DC 0 60%, transparent 62%),
+    radial-gradient(ellipse 140px 90px at 100% 52%, #A9D6DC 0 60%, transparent 62%);
+  background-attachment: fixed;
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
