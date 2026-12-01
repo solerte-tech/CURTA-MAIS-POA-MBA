@@ -7,7 +7,7 @@ export default function Splash({ onDone }) {
     return () => clearTimeout(t)
   }, [onDone])
   return (
-    <div className="min-h-screen grid place-items-center bg-white">
+    <div className="flex-1 grid place-items-center bg-white">
       <img src={logo} alt="Curta Mais Poa" className="w-80 max-w-[85%] animate-enter" />
     </div>
   )

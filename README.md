@@ -26,3 +26,19 @@ cd .. && git add . && git commit -m "Atualiza app" && git push
 1. Crie a pasta `outro-app/` na raiz (mesma estrutura, com `base: './'` no vite.config.js).
 2. No `package.json` dele, use `"publicar": "vite build --outDir ../docs/outro-app --emptyOutDir"`.
 3. Rode `npm run publicar` nele e adicione um link em `docs/index.html`.
+
+## Voz e acessibilidade
+- Microfone (🎤) em todas as telas: diga "a dois", "gastronomia", "marcar todos", "avançar", "voltar", "roteiro", "mapa", "eventos", "aumentar letra", "ler a tela", "sim" ou "não".
+- A voz que fala usa as vozes pt-BR gratuitas do aparelho (no Chrome/Edge as vozes "Google"/"Natural" soam mais humanas; no iPhone, a "Luciana"). O reconhecimento de voz funciona no Chrome, Edge e Safari, e o site precisa estar em https (o GitHub Pages já está).
+- A+/A− mudam o tamanho das letras; "ler a tela" (🔊) lê em voz alta; responder "Sim, quero ajuda" liga a leitura automática das telas.
+
+## Mapa (estilo Waze) e serviços gratuitos usados
+- Mapa: OpenStreetMap/CARTO (visual "Mapa") e Esri (visual "Satélite"), via Leaflet.
+- Rotas a pé, carro/Uber e bike/patinete: servidores públicos routing.openstreetmap.de (se estiverem fora do ar, o app desenha uma rota aproximada em linha reta).
+- Clima: Open-Meteo. Uber: abre o app pelo link m.uber.com.
+- Eventos de exemplo ficam em `curta-mais-poa/src/eventos.js`: troque pelos eventos reais.
+
+## Aba Eventos (descoberta)
+- 13 categorias em formato de Stories, subcategorias e 12 filtros combináveis (Perto de mim, Hoje, Amanhã, fim de semana, Gratuitos, Pagos, Mais populares, Para famílias, Ao ar livre, Acessíveis, Favoritos).
+- Cartões com favoritar, compartilhar e localização; página de detalhes com mini mapa, atrações próximas e relacionados.
+- Dados: `curta-mais-poa/src/catalogo.js` (catálogo de EXEMPLO). Integrações externas e banco: veja `INTEGRACOES.md` e `supabase/schema.sql`.

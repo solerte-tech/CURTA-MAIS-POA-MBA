@@ -9,4 +9,15 @@ body {
     radial-gradient(ellipse 140px 90px at 100% 52%, #A9D6DC 0 60%, transparent 62%);
   background-attachment: fixed;
 }
+.fundo-sol { background: linear-gradient(180deg, #FFEFDD 0, #fff 260px); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Mapa: bolinhas de evento e botão neon (laranja + azul claro do logotipo) */
+.evt { display:block; width:20px; height:20px; border-radius:50%; background:#FF7A2F; border:3px solid #fff; animation:pulso 1.6s ease-in-out infinite; margin:5px; }
+.evt.n { width:26px; height:26px; margin:2px; }
+.evt b { display:block; text-align:center; color:#fff; font:800 12px/20px system-ui,sans-serif; }
+@keyframes pulso { 0%,100% { box-shadow:0 0 8px 2px #FF8A3D,0 0 16px 4px rgba(255,138,61,.55); } 50% { box-shadow:0 0 14px 6px #FF8A3D,0 0 30px 12px rgba(108,203,234,.75); } }
+.neon { background:linear-gradient(135deg,#E8651A,#FF8A3D); animation:neon 1.8s ease-in-out infinite; }
+@keyframes neon { 0%,100% { box-shadow:0 0 10px 1px #FF8A3D,0 0 22px 4px rgba(255,138,61,.55); } 50% { box-shadow:0 0 16px 4px #6CCBEA,0 0 36px 10px rgba(108,203,234,.7); } }
+.veic { width:40px; height:40px; border-radius:50%; background:#fff; border:3px solid #D95F1E; display:grid; place-items:center; font-size:21px; box-shadow:0 3px 10px rgba(0,0,0,.4); }
+.leaflet-container { font-family:inherit; }

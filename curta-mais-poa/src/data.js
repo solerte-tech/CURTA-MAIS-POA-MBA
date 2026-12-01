@@ -33,3 +33,9 @@ export const temas = [
   { id: 'compras', titulo: 'Compras e Feiras', img: compras,
     opcoes: ['Brique da Redenção', 'Feira Ecológica da José Bonifácio', 'Shopping Iguatemi', 'Mercado Público'] },
 ]
+
+export const conforto = [
+  'Passeios tranquilos', 'Locais com acessibilidade', 'Bancos para descansar',
+  'Banheiros por perto', 'Pouca caminhada', 'Transporte fácil',
+]
+export const MENSAGEM_IDADE = 'Cada passo conta uma história. Porto Alegre espera por você, no seu ritmo, sem pressa e com todo o carinho que você merece.'
