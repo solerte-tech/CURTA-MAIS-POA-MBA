@@ -2,9 +2,31 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Curta Mais Poa</title>
+    <meta name="theme-color" content="#D95F1E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Curta Poa" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="icon" href="./icon-192.png" />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet" />
+    <style>#carregando,#falha{font-family:system-ui,sans-serif;text-align:center;padding:48px 24px;color:#0E2A47}#falha button{margin-top:16px;padding:12px 24px;border:0;border-radius:16px;background:#D95F1E;color:#fff;font-weight:700;font-size:16px}</style>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+  <body>
+    <div id="root"><p id="carregando">Carregando o Curta Mais Poa…</p></div>
+    <script>
+      (function () {
+        function falha(msg) {
+          var r = document.getElementById('root')
+          if (!r || r.querySelector('main')) return
+          r.innerHTML = '<div id="falha"><h1>Não foi possível abrir o app</h1><p>' + msg + '</p><button onclick="location.reload()">Tentar de novo</button></div>'
+        }
+        window.addEventListener('error', function (e) { falha('Detalhe técnico: ' + (e.message || 'falha ao carregar um arquivo')) }, true)
+        setTimeout(function () { if (document.getElementById('carregando')) falha('O app demorou para carregar. Use o link do site (https) ou atualize o navegador. Se abriu o arquivo direto do computador, use o Curta-Mais-Poa.html.') }, 8000)
+      })()
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

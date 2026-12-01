@@ -8,6 +8,7 @@ import MapaWaze from './components/MapaWaze'
 import Eventos from './components/Eventos'
 import BarraNavegacao from './components/BarraNavegacao'
 import BarraAcessibilidade from './components/BarraAcessibilidade'
+import InstalarApp from './components/InstalarApp'
 import { perfis, temas } from './data'
 import { eventos, ordenar } from './eventos'
 import { organizar } from './organizador'
@@ -120,6 +121,7 @@ export default function App() {
         {tela === 'eventos' && <Eventos selecoes={selecoes} setSelecoes={setSelecoes} perfil={perfil} onMapa={verNoMapa} />}
       </div>
       <BarraNavegacao aba={aba} onChange={irAba} />
+      <InstalarApp />
     </main>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const URL = 'https://api.open-meteo.com/v1/forecast?latitude=-30.03&longitude=-51.23&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunset&timezone=America%2FSao_Paulo'
+const URL_CLIMA = 'https://api.open-meteo.com/v1/forecast?latitude=-30.03&longitude=-51.23&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunset&timezone=America%2FSao_Paulo'
 export const icone = (c) => (c === 0 ? '☀️' : c <= 2 ? '⛅' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 67 ? '🌧️' : c <= 77 ? '❄️' : c <= 82 ? '🌦️' : '⛈️')
 let cache
 
@@ -9,7 +9,7 @@ export function useClima() {
   const [erro, setErro] = useState(false)
   useEffect(() => {
     if (cache) return
-    fetch(URL).then((r) => r.json()).then((j) => { cache = j; setD(j) }).catch(() => setErro(true))
+    fetch(URL_CLIMA).then((r) => r.json()).then((j) => { cache = j; setD(j) }).catch(() => setErro(true))
   }, [])
   return { d, erro }
 }

@@ -42,3 +42,9 @@ cd .. && git add . && git commit -m "Atualiza app" && git push
 - 13 categorias em formato de Stories, subcategorias e 12 filtros combináveis (Perto de mim, Hoje, Amanhã, fim de semana, Gratuitos, Pagos, Mais populares, Para famílias, Ao ar livre, Acessíveis, Favoritos).
 - Cartões com favoritar, compartilhar e localização; página de detalhes com mini mapa, atrações próximas e relacionados.
 - Dados: `curta-mais-poa/src/catalogo.js` (catálogo de EXEMPLO). Integrações externas e banco: veja `INTEGRACOES.md` e `supabase/schema.sql`.
+
+## Instalar como app (Android e iPhone)
+O site é um PWA: ao abrir o link no celular aparece o convite "Instale o Curta Mais Poa".
+- Android (Chrome): botão "Instalar app". iPhone (Safari): Compartilhar → Adicionar à Tela de Início (o app mostra o passo a passo).
+- Para publicar nas lojas (Google Play / App Store) seria preciso empacotar o PWA (ex.: PWABuilder) e ter conta de desenvolvedor paga.
+- O arquivo `Curta-Mais-Poa.html` (abrir com dois cliques) não instala; use o link do GitHub Pages.

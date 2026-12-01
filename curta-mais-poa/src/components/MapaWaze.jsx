@@ -62,7 +62,7 @@ export default function MapaWaze({ foco, paradas, padrao, modo, setModo, mobilid
   const [rota, setRota] = useState(null), [carregando, setCarregando] = useState(false)
   const [tocando, setTocando] = useState(false), [fim, setFim] = useState(false), [vel, setVel] = useState(1), [d, setD] = useState(0)
   const [cartao, setCartao] = useState(null), [emParada, setEmParada] = useState(false)
-  const [pos, setPos] = useState(null), [origem, setOrigem] = useState(null), [rodando, setRodando] = useState(false), [msg, setMsg] = useState('')
+  const [pos, setPos] = useState(null), [origem, setOrigem] = useState(null), [rodando, setRodando] = useState(false), [msg, setMsg] = useState(''), [min, setMin] = useState(false)
   const { d: clima } = useClima()
   const mob = MOBILIDADE.find((m) => m.id === mobilidade)
   const real = modo === 'real', off = real && origem ? 1 : 0
@@ -70,6 +70,7 @@ export default function MapaWaze({ foco, paradas, padrao, modo, setModo, mobilid
 
   const reiniciar = () => { if (!focoRef.current) setCartao(null); dRef.current = 0; passou.current = new Set(); setD(0); setTocando(false); setFim(false); setEmParada(false) }
 
+  useEffect(() => { if (tocando || rodando) setMin(true) }, [tocando, rodando])
   useEffect(() => {
     const m = L.map(el.current, { zoomControl: false }); mapa.current = m
     m.attributionControl.setPrefix(false)
@@ -221,8 +222,23 @@ export default function MapaWaze({ foco, paradas, padrao, modo, setModo, mobilid
             {emParada && <Botao className="mt-3" onClick={() => { setCartao(null); setEmParada(false); setTocando(true) }}>▶ Continuar passeio</Botao>}
             {cartao.tema && <Botao variante={emParada ? 'suave' : 'primario'} className="mt-2" onClick={alternar}>{no ? '✓ No seu roteiro (remover)' : '+ Adicionar ao roteiro'}</Botao>}
           </div>
+        ) : min ? (
+          <div className="flex items-center gap-3">
+            <button aria-label="Expandir opções do passeio" onClick={() => setMin(false)} className="flex-1 min-w-0 flex items-center gap-3 text-left active:scale-95 transition">
+              <span className="text-3xl" aria-hidden>{mob.ic}</span>
+              <span className="min-w-0"><b className="text-xl">{carregando ? '…' : rota ? fmtDur(resta) : '--'}</b><span className="block text-xs text-tinta/70 truncate">{rota ? `${fmtKm(rota.total)} · ${mob.nome}` : 'Calculando…'}</span></span>
+              <span className="ml-auto rounded-full bg-laranja-100 text-laranja-700 px-3 py-2 text-xs font-extrabold shrink-0">▲ Opções</span>
+            </button>
+            {real
+              ? <button aria-label={rodando ? 'Parar navegação' : 'Iniciar navegação'} disabled={!rota} onClick={() => setRodando((r) => !r)} className="w-14 h-14 shrink-0 rounded-full bg-gradient-to-r from-laranja to-[#F28A3D] text-white text-2xl shadow-lg active:scale-90 transition disabled:opacity-40">{rodando ? '⏹' : '▶'}</button>
+              : <button aria-label={tocando ? 'Pausar' : 'Iniciar passeio'} disabled={!rota} onClick={() => (fim ? (reiniciar(), setTocando(true)) : setTocando((t) => !t))} className="w-14 h-14 shrink-0 rounded-full bg-gradient-to-r from-laranja to-[#F28A3D] text-white text-2xl shadow-lg active:scale-90 transition disabled:opacity-40">{fim ? '↻' : tocando ? '⏸' : '▶'}</button>}
+          </div>
         ) : (
           <div>
+            <div className="flex items-center justify-between mb-2">
+              <p className="font-extrabold">Como você vai?</p>
+              <button aria-label="Minimizar painel e ver mais mapa" onClick={() => setMin(true)} className="rounded-full bg-areia-200 px-4 py-2 text-xs font-extrabold active:scale-95 transition">⌄ Minimizar</button>
+            </div>
             <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Como você vai">
               {MOBILIDADE.map((m) => (
                 <button key={m.id} aria-pressed={mobilidade === m.id} onClick={() => setMobilidade(m.id)}
