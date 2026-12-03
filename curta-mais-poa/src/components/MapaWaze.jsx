@@ -15,8 +15,16 @@ export const MOBILIDADE = [
 ]
 const VEL = { foot: 1.4, car: 8, uber: 8, scooter: 5, bike: 4 }       // m/s (rota aproximada)
 const FATOR = { foot: 0.55, car: 1, uber: 1, scooter: 0.85, bike: 0.7 } // velocidade do passeio virtual
-const API = { car: 'routed-car/route/v1/driving', foot: 'routed-foot/route/v1/foot', bike: 'routed-bike/route/v1/bike' }
-const MAPA = ['https://{s}.basemaps.cartocdn.com/rastered/voyager/{z}/{x}/{y}{r}.png', '© OpenStreetMap · © CARTO']
+const API = {
+  car: ['https://routing.openstreetmap.de/routed-car/route/v1/driving', 'https://router.project-osrm.org/route/v1/driving'],
+  foot: ['https://routing.openstreetmap.de/routed-foot/route/v1/foot'],
+  bike: ['https://routing.openstreetmap.de/routed-bike/route/v1/bike'],
+}
+// Mapas de ruas sem chave de API: OpenStreetMap (principal) e Esri Street (reserva automática).
+const BASES = [
+  ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap'],
+  ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', 'Mapa © Esri, OpenStreetMap'],
+]
 const SAT = ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagens © Esri']
 const LADO = { left: 'à esquerda', right: 'à direita', 'slight left': 'levemente à esquerda', 'slight right': 'levemente à direita', 'sharp left': 'fechado à esquerda', 'sharp right': 'fechado à direita' }
 const pill = 'bg-white rounded-full shadow-lg font-bold transition duration-150 active:scale-95'
@@ -46,13 +54,17 @@ function montar(coords, pts, dur, steps, aprox) {
 async function buscarRota(perfil, pts) {
   const k = perfil + JSON.stringify(pts)
   if (cache[k]) return cache[k]
-  try {
-    const r = await fetch(`https://routing.openstreetmap.de/${API[perfil]}/${pts.map((p) => `${p[1]},${p[0]}`).join(';')}?overview=full&geometries=geojson&steps=true`)
-    const j = await r.json()
-    if (j.code !== 'Ok') throw new Error('rota')
-    const rt = j.routes[0]
-    return (cache[k] = montar(rt.geometry.coordinates.map((c) => [c[1], c[0]]), pts, rt.duration, rt.legs.flatMap((l) => l.steps), false))
-  } catch { return (cache[k] = montar(pts, pts, null, [], true)) }
+  const coords = pts.map((p) => `${p[1]},${p[0]}`).join(';')
+  for (const base of API[perfil]) {
+    try {
+      const r = await fetch(`${base}/${coords}?overview=full&geometries=geojson&steps=true`)
+      const j = await r.json()
+      if (j.code !== 'Ok') continue
+      const rt = j.routes[0]
+      return (cache[k] = montar(rt.geometry.coordinates.map((c) => [c[1], c[0]]), pts, rt.duration, rt.legs.flatMap((l) => l.steps), false))
+    } catch { /* tenta o próximo servidor */ }
+  }
+  return (cache[k] = montar(pts, pts, null, [], true))
 }
 
 export default function MapaWaze({ foco, paradas, padrao, modo, setModo, mobilidade, setMobilidade, satelite, setSatelite, selecoes, setSelecoes, onRoteiro }) {
@@ -62,7 +74,7 @@ export default function MapaWaze({ foco, paradas, padrao, modo, setModo, mobilid
   const [rota, setRota] = useState(null), [carregando, setCarregando] = useState(false)
   const [tocando, setTocando] = useState(false), [fim, setFim] = useState(false), [vel, setVel] = useState(1), [d, setD] = useState(0)
   const [cartao, setCartao] = useState(null), [emParada, setEmParada] = useState(false)
-  const [pos, setPos] = useState(null), [origem, setOrigem] = useState(null), [rodando, setRodando] = useState(false), [msg, setMsg] = useState(''), [min, setMin] = useState(false)
+  const [pos, setPos] = useState(null), [origem, setOrigem] = useState(null), [rodando, setRodando] = useState(false), [msg, setMsg] = useState(''), [min, setMin] = useState(false), [fonte, setFonte] = useState(0)
   const { d: clima } = useClima()
   const mob = MOBILIDADE.find((m) => m.id === mobilidade)
   const real = modo === 'real', off = real && origem ? 1 : 0
@@ -81,11 +93,12 @@ export default function MapaWaze({ foco, paradas, padrao, modo, setModo, mobilid
     return () => { clearTimeout(t); m.remove() }
   }, [])
   useEffect(() => {
-    const [u, a] = satelite ? SAT : MAPA
+    const [u, a] = satelite ? SAT : BASES[fonte]
     tiles.current?.remove()
-    tiles.current = L.tileLayer(u, { maxZoom: 19, attribution: a }).addTo(mapa.current)
+    let erros = 0
+    tiles.current = L.tileLayer(u, { maxZoom: 19, attribution: a }).on('tileerror', () => { erros++; if (erros === 6 && !satelite && fonte < BASES.length - 1) setFonte(fonte + 1) }).addTo(mapa.current)
     tiles.current.bringToBack()
-  }, [satelite])
+  }, [satelite, fonte])
   useEffect(() => {
     grupo.current.clearLayers()
     catalogo.forEach((e) => {

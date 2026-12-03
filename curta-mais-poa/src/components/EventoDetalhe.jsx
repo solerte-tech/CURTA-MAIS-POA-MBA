@@ -11,7 +11,7 @@ function MiniMapa({ e }) {
   useEffect(() => {
     const m = L.map(el.current, { zoomControl: false, scrollWheelZoom: false }).setView([e.lat, e.lng], 15)
     m.attributionControl.setPrefix(false)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastered/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '© OpenStreetMap · © CARTO' }).addTo(m)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m)
     L.marker([e.lat, e.lng], { icon: L.divIcon({ className: '', html: '<span class="evt"></span>', iconSize: [30, 30], iconAnchor: [15, 15] }) }).addTo(m)
     return () => m.remove()
   }, [e.id])

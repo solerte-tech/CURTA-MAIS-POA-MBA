@@ -47,7 +47,7 @@ export default function App() {
     perfil: 'Qual é a companhia de hoje? Toque ou diga: só eu, a dois, em família, com a galera, com pet, ou na correria. Depois diga avançar.',
     preferencias: 'O que vamos curtir? Toque ou diga um tema: orla, gastronomia, parques, cultura, noite ou compras. Depois diga avançar.',
     cuidado: 'Cuidar de você é o nosso passeio. Você precisa de ajuda para navegar? Diga sim ou não, e depois continuar.',
-    roteiro: 'Este é o seu roteiro. Diga organizar roteiro para eu montar um passeio para você.',
+    roteiro: 'Seu roteiro tem três passos: viagem e clima, meu roteiro e pronto. Diga organizar roteiro para eu montar o passeio.',
     mapa: 'Este é o mapa. Escolha turismo virtual ou tempo real, e diga a pé, carro, uber, patinete ou bike.',
     eventos: 'Descubra eventos e lugares de Porto Alegre. Escolha uma categoria, use os filtros e toque em detalhes.',
   }
@@ -116,7 +116,7 @@ export default function App() {
         {tela === 'perfil' && <SelecaoPerfil valor={perfil} onChange={setPerfil} onNext={() => avancar(false)} />}
         {tela === 'preferencias' && <SelecaoPreferencias selecoes={selecoes} setSelecoes={setSelecoes} aberto={aberto} setAberto={setAberto} onBack={voltar} onNext={() => avancar(false)} />}
         {tela === 'cuidado' && <Cuidado ajuda={ajuda} onAjuda={escolherAjuda} onNext={() => avancar(false)} onBack={voltar} />}
-        {tela === 'roteiro' && <Roteiro perfilId={perfil} selecoes={selecoes} setSelecoes={setSelecoes} plano={plano} onOrganizar={organizarPlano} viagem={viagem} setViagem={setViagem} onMapa={() => setAba('mapa')} onInicio={() => { setAba('inicio'); setPasso('perfil') }} />}
+        {tela === 'roteiro' && <Roteiro perfilId={perfil} selecoes={selecoes} setSelecoes={setSelecoes} plano={plano} onOrganizar={organizarPlano} viagem={viagem} setViagem={setViagem} onMapa={() => setAba('mapa')} onEventos={() => setAba('eventos')} onInicio={() => { setAba('inicio'); setPasso('perfil') }} />}
         {tela === 'mapa' && <MapaWaze foco={foco} paradas={paradas} padrao={padrao} modo={modo} setModo={setModo} mobilidade={mobilidade} setMobilidade={setMobilidade} satelite={satelite} setSatelite={setSatelite} selecoes={selecoes} setSelecoes={setSelecoes} onRoteiro={() => setAba('roteiro')} />}
         {tela === 'eventos' && <Eventos selecoes={selecoes} setSelecoes={setSelecoes} perfil={perfil} onMapa={verNoMapa} />}
       </div>

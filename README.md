@@ -48,3 +48,6 @@ O site é um PWA: ao abrir o link no celular aparece o convite "Instale o Curta 
 - Android (Chrome): botão "Instalar app". iPhone (Safari): Compartilhar → Adicionar à Tela de Início (o app mostra o passo a passo).
 - Para publicar nas lojas (Google Play / App Store) seria preciso empacotar o PWA (ex.: PWABuilder) e ter conta de desenvolvedor paga.
 - O arquivo `Curta-Mais-Poa.html` (abrir com dois cliques) não instala; use o link do GitHub Pages.
+
+## Mapa de ruas
+O mapa usa OpenStreetMap (principal) e Esri Street (reserva automática). Eles não precisam de chave de API. O CARTO Voyager foi removido porque agora exige chave.
